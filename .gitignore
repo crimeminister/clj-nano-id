@@ -1,0 +1,27 @@
+# Classpath cache / dependency directory
+.cpcache/
+
+# Compilation / build output
+target/
+
+# nREPL port file
+.nrepl-port
+
+# CLJS Node REPL
+.cljs_node_repl/
+
+# LSP cache
+.lsp/.cache/
+
+# IDE / Editor configuration
+.idea/
+.vscode/
+.calva/
+*.iml
+
+# Antigravity CLI workspace directory
+.antigravitycli/
+
+# OS-generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+{:paths ["src"]
+
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+        org.clojure/clojurescript {:mvn/version "1.12.145"}}
+
+ :aliases
+ {:test
+  {:extra-paths ["test"]}
+
+  :clj
+  {:main-opts ["-m" "nano-id.test-runner-jvm"]}
+
+  :cljs
+  {:main-opts ["-m" "cljs.main"
+               "--target" "node"
+               "--output-dir" "target/test-out"
+               "--main" "nano-id.test-runner"]}
+
+  :cljn
+  {:main-opts ["-e" "(require '[clojure.java.process :as p]) (let [proc (p/start {:out :inherit :err :inherit} \"jank\" \"--module-path\" \"src:test\" \"run-main\" \"nano-id.test-runner-cljn\")] (System/exit @(p/exit-ref proc)))"]}
+
+  :build
+  {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}}
+   :ns-default build}
+
+  :lint
+  {:extra-deps {clj-kondo/clj-kondo {:mvn/version "2026.12.07"}}
+   :main-opts ["-m" "clj-kondo.main" "--lint" "src" "test"]}}}

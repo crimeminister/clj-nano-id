@@ -1,0 +1,14 @@
+(ns nano-id.test-runner-cljn
+  (:require
+   [clojure.test :refer [run-tests]]
+   [nano-id.core-test]
+   [nano-id.non-secure-test]
+   [nano-id.secure-test]))
+
+(cpp/raw "#include <cstdlib>")
+
+(defn -main [& _]
+  (let [{:keys [fail error]} (run-tests 'nano-id.core-test
+                                        'nano-id.secure-test
+                                        'nano-id.non-secure-test)]
+    (cpp/std.exit (+ (or fail 0) (or error 0)))))
